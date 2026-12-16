@@ -21,14 +21,29 @@ function unwrap<T>(
   return data;
 }
 
+/**
+ * Сколько ждать ответа API. Бесплатный API на Render засыпает и просыпается
+ * около минуты, а Next.js прерывает пререндер с 'use cache', если данные
+ * не пришли примерно за 50 секунд. С пределом запрос падает раньше: при сборке
+ * страницу соберут из снимка, во время работы останется прошлая версия.
+ */
+export const CONTENT_FETCH_TIMEOUT_MS = 15_000;
+
 /** Типизированный доступ к API контента. Ничего не знает про кэш и Next.js. */
-export function createContentApi(baseUrl: string) {
+export function createContentApi(
+  baseUrl: string,
+  { timeoutMs = CONTENT_FETCH_TIMEOUT_MS }: { timeoutMs?: number } = {},
+) {
   const client = createClient<paths>({
     baseUrl,
     // Кэшированием управляет только 'use cache' в lib/content.ts. Без no-store
     // Next.js дополнительно сохранял бы ответы в свой кэш запросов, а он
     // переживает сборки: новая сборка показала бы контент из прошлой
-    fetch: (request) => fetch(request, { cache: 'no-store' }),
+    fetch: (request) =>
+      fetch(request, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(timeoutMs),
+      }),
   });
 
   return {

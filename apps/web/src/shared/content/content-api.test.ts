@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { createContentApi } from './content-api';
@@ -77,5 +77,21 @@ describe('createContentApi', () => {
     await expect(createContentApi(BASE_URL).getProfile('ru')).rejects.toThrow(
       '404',
     );
+  });
+
+  it('не ждёт спящий API дольше предела', async () => {
+    // Как Render, который просыпается около минуты
+    server.use(
+      http.get(`${BASE_URL}/api/v1/profile`, async () => {
+        await delay(1_000);
+        return HttpResponse.json({ fullName: 'Поздно' });
+      }),
+    );
+
+    const started = Date.now();
+    await expect(
+      createContentApi(BASE_URL, { timeoutMs: 50 }).getProfile('ru'),
+    ).rejects.toThrow();
+    expect(Date.now() - started).toBeLessThan(1_000);
   });
 });
