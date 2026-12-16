@@ -11,8 +11,10 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     # На бесплатном тарифе нет pre-deploy команды, поэтому миграции и seed идут
-    # перед стартом. Упала миграция — API не стартует, Render оставит прежнюю версию
-    dockerCommand: sh -c "node --run db:release && node dist/main.js"
+    # перед стартом. Упала миграция — API не стартует, Render оставит прежнюю версию.
+    # Цепочка в скрипте package.json: Render не разбирает кавычки, и с
+    # sh -c "a && b" оболочка искала бы программу с именем «a && b»
+    dockerCommand: node --run start:release
     # Без запроса к базе: частые проверки не должны будить Neon
     healthCheckPath: /api/v1/health/live
     # Выкладка только после зелёного CI
