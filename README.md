@@ -134,7 +134,7 @@ flowchart LR
 
 | Уровень                 | Инструменты                        | Тестов | Команда             |
 | ----------------------- | ---------------------------------- | -----: | ------------------- |
-| Unit и integration      | Vitest, React Testing Library, MSW |    219 | `pnpm test`         |
+| Unit и integration      | Vitest, React Testing Library, MSW |    222 | `pnpm test`         |
 | e2e API на настоящей БД | Vitest, supertest                  |     82 | `pnpm test:e2e`     |
 | Браузер                 | Playwright                         |     52 | `pnpm test:browser` |
 

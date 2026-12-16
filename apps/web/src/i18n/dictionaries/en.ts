@@ -61,6 +61,8 @@ export const en: Dictionary = {
       honeypot: 'Website',
       submit: 'Send',
       sending: 'Sending...',
+      slowHint:
+        'The server is waking up after being idle, so sending may take up to a minute. Please keep this page open.',
       results: {
         sent: 'Message sent. Thank you, I will reply soon!',
         'rate-limited':

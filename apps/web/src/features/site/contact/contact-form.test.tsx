@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { sendContactMessage } from '@/features/site/contact/contact-api';
 import { en } from '@/i18n/dictionaries/en';
 import { ru } from '@/i18n/dictionaries/ru';
-import { ContactForm } from './contact-form';
+import { ContactForm, SLOW_HINT_DELAY_MS } from './contact-form';
 
 vi.mock('@/features/site/contact/contact-api', () => ({
   sendContactMessage: vi.fn(),
@@ -26,7 +26,10 @@ const submit = (user: ReturnType<typeof userEvent.setup>) =>
   user.click(screen.getByRole('button', { name: 'Отправить' }));
 
 beforeEach(() => send.mockReset());
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 describe('ContactForm', () => {
   it('обрезает пробелы по краям в поле и при отправке', async () => {
@@ -124,5 +127,45 @@ describe('ContactForm', () => {
     const honeypot = container.querySelector('input[name="website"]');
     expect(honeypot?.getAttribute('tabindex')).toBe('-1');
     expect(honeypot?.closest('[aria-hidden="true"]')).toBeTruthy();
+  });
+
+  describe('долгая отправка, когда API на Render просыпается', () => {
+    const HINT = /Сервер просыпается/;
+
+    it('через несколько секунд объясняет ожидание и убирает подсказку после ответа', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      let finish: (result: 'sent') => void = () => {};
+      send.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      render(<ContactForm dictionary={ru.contact.form} />);
+
+      await fillValid(user);
+      await submit(user);
+      expect(screen.queryByText(HINT)).toBeNull();
+
+      await act(() => vi.advanceTimersByTimeAsync(SLOW_HINT_DELAY_MS));
+      expect(screen.getByText(HINT).getAttribute('role')).toBe('status');
+
+      await act(async () => {
+        finish('sent');
+        await Promise.resolve();
+      });
+      expect(screen.queryByText(HINT)).toBeNull();
+      expect(screen.getByText(/Сообщение отправлено/)).toBeTruthy();
+    });
+
+    it('при быстром ответе подсказку не показывает', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      send.mockResolvedValue('sent');
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      render(<ContactForm dictionary={ru.contact.form} />);
+
+      await fillValid(user);
+      await submit(user);
+      await screen.findByText(/Сообщение отправлено/);
+      await act(() => vi.advanceTimersByTimeAsync(SLOW_HINT_DELAY_MS * 2));
+
+      expect(screen.queryByText(HINT)).toBeNull();
+    });
   });
 });

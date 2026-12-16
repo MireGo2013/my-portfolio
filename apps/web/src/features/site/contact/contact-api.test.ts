@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { sendContactMessage } from './contact-api';
@@ -45,5 +45,18 @@ describe('sendContactMessage', () => {
     server.use(http.post(URL, () => HttpResponse.error()));
 
     await expect(sendContactMessage(BASE_URL, message)).resolves.toBe('failed');
+  });
+
+  it('не ждёт ответа дольше предела', async () => {
+    server.use(
+      http.post(URL, async () => {
+        await delay(1_000);
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+
+    await expect(
+      sendContactMessage(BASE_URL, message, { timeoutMs: 50 }),
+    ).resolves.toBe('failed');
   });
 });
