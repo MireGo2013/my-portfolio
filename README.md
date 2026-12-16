@@ -1,8 +1,8 @@
-# Владислав Соболь — Software Engineer
+# Влад Соболь — Fullstack Developer
 
-React / TypeScript / Node.js / NestJS · 5+ лет коммерческой разработки
+React / TypeScript / Node.js / NestJS · 5+ лет коммерческой разработки в FinTech, E-commerce и LegalTech
 
-**[Сайт](https://my-portfolio-sigma-taupe.vercel.app)** · Резюме: [RU](https://my-portfolio-sigma-taupe.vercel.app/cv/CV_Sobol_Software_Engineer_RU.pdf), [EN](https://my-portfolio-sigma-taupe.vercel.app/cv/CV_Sobol_Software_Engineer_EN.pdf) · [Telegram](https://t.me/VladilenS_tg) · [sobol.work.v92@gmail.com](mailto:sobol.work.v92@gmail.com) · [LinkedIn](https://www.linkedin.com/in/vlad-sobol-59458b214/)
+**[Сайт](https://my-portfolio-sigma-taupe.vercel.app)** · Резюме: [RU](https://my-portfolio-sigma-taupe.vercel.app/cv/CV_Sobol_Fullstack_Developer_RU.pdf), [EN](https://my-portfolio-sigma-taupe.vercel.app/cv/CV_Sobol_Fullstack_Developer_EN.pdf) · [Telegram](https://t.me/vladislav92sv) · [sobol.itjob.v92@mail.ru](mailto:sobol.itjob.v92@mail.ru) · [LinkedIn](https://www.linkedin.com/in/vlad-sobol-59458b214/)
 
 [![CI](https://github.com/MireGo2013/my-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/MireGo2013/my-portfolio/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -23,11 +23,14 @@ React / TypeScript / Node.js / NestJS · 5+ лет коммерческой ра
 </table>
 
 <details>
-<summary><b>Админка</b>: сообщения, правка контента, второй фактор</summary>
+<summary><b>Админка</b>: вход, сообщения, правка контента, второй фактор</summary>
 
+![Вход в админку](.github/assets/readme/admin-login.png)
 ![Таблица сообщений с фильтрами](.github/assets/readme/admin-messages.png)
 ![Карточка сообщения](.github/assets/readme/admin-message.png)
+![Профиль: тексты на двух языках рядом](.github/assets/readme/admin-profile.png)
 ![Правка проекта на двух языках](.github/assets/readme/admin-project.png)
+![Стек: группы навыков и их порядок](.github/assets/readme/admin-skills.png)
 ![Подключение второго фактора](.github/assets/readme/admin-security.png)
 
 </details>
