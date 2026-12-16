@@ -72,6 +72,15 @@ API_URL=https://<адрес API> pnpm --filter @portfolio/web content:snapshot
 
 **Seed.** `pnpm db:seed` и `db:release` заполняют только пустую базу, поэтому выкладка не стирает правки из админки. Вернуть контент к `apps/api/src/database/seed-data.ts` можно только явно и только локально: `pnpm db:seed:reset`.
 
+## Резервная копия базы
+
+```bash
+pnpm db:up       # нужен локальный контейнер db: из него берутся pg_dump и psql 18
+pnpm db:backup   # → private/backup-neon-ГГГГ-ММ-ДД-ЧЧММСС.sql
+```
+
+Скрипт `apps/api/scripts/db-backup.mjs` снимает дамп базы прода, вырезает строки Neon `SET (pg_attver=…)` (обычный PostgreSQL их не понимает, данных в них нет), разворачивает копию во временную базу с `ON_ERROR_STOP=1` и сверяет число строк в каждой таблице с источником. Строка подключения берётся из `BACKUP_DATABASE_URL` или из `DATABASE_URL` в `apps/api/.env.production` и не печатается. Папка `private/` не попадает в git. Восстановить: `psql "<строка>" -v ON_ERROR_STOP=1 -f private/backup-neon-….sql` в пустую базу.
+
 ## Локальная разработка без Docker
 
 Нужны Node.js 24 и pnpm:
