@@ -11,7 +11,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { HealthDto } from './health.dto.js';
+import { HealthDto, LivenessDto } from './health.dto.js';
 
 @ApiTags('Служебное')
 @Controller('health')
@@ -32,5 +32,16 @@ export class HealthController {
       throw new ServiceUnavailableException('База данных недоступна');
     }
     return { status: 'ok', database: 'up' };
+  }
+
+  // Для проверок хостинга и пинга, который не даёт API заснуть. Базу не трогает:
+  // иначе частые проверки не давали бы Neon уснуть и тратили бы часы вычислений
+  @Get('live')
+  @ApiOperation({
+    summary: 'Проверка, что процесс API отвечает, без запроса к базе',
+  })
+  @ApiOkResponse({ type: LivenessDto })
+  live(): LivenessDto {
+    return { status: 'ok' };
   }
 }

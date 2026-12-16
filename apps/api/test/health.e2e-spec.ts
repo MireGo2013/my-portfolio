@@ -31,6 +31,14 @@ describe(`GET ${API_PREFIX}/health (нужна запущенная база)`, 
     expect(response.body).toEqual({ status: 'ok', database: 'up' });
   });
 
+  it('live отвечает 200 без проверки базы', async () => {
+    const response = await request(app.getHttpServer())
+      .get(`${API_PREFIX}/health/live`)
+      .expect(200);
+
+    expect(response.body).toEqual({ status: 'ok' });
+  });
+
   it('без глобального префикса маршрут не отвечает', async () => {
     await request(app.getHttpServer()).get('/health').expect(404);
   });

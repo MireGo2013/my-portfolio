@@ -1,0 +1,40 @@
+# API на Render, база на Neon. Сайт живёт на Vercel и здесь не описан.
+# Секреты (sync: false) вводятся в панели Render при создании Blueprint,
+# в репозиторий они не попадают. Подробно — в DEPLOY.md.
+services:
+  - type: web
+    name: my-portfolio-api
+    runtime: docker
+    plan: free
+    # Тот же регион, что у базы на Neon (AWS eu-central-1)
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # На бесплатном тарифе нет pre-deploy команды, поэтому миграции и seed идут
+    # перед стартом. Упала миграция — API не стартует, Render оставит прежнюю версию
+    dockerCommand: sh -c "node --run db:release && node dist/main.js"
+    # Без запроса к базе: частые проверки не должны будить Neon
+    healthCheckPath: /api/v1/health/live
+    # Выкладка только после зелёного CI
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: PROXY_SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      # Render стоит за Cloudflare, адрес посетителя приходит в этом заголовке.
+      # Как проверить на проде — в DEPLOY.md
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip

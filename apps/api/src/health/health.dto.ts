@@ -7,3 +7,8 @@ export class HealthDto {
   @ApiProperty({ enum: ['up'] })
   database!: 'up';
 }
+
+export class LivenessDto {
+  @ApiProperty({ enum: ['ok'] })
+  status!: 'ok';
+}

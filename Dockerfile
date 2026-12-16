@@ -34,7 +34,7 @@ EXPOSE 3000
 CMD ["sh", "-c", "node --run build && next start"]
 
 # API в проде: только собранный код и production-зависимости.
-# Этап последний: без явного target (так собирает Railway) получится именно он.
+# Этап последний: без явного target (так собирает Render) получится именно он.
 # Этот же образ применяет миграции и seed: node --run db:release
 FROM node:24-slim AS api
 ENV NODE_ENV=production

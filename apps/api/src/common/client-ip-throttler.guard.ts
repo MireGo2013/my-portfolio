@@ -32,8 +32,10 @@ function sameSecret(given: string, expected: string): boolean {
  * 1. Админка ходит через сервер сайта, и для API все её посетители выглядели бы
  *    одним адресом. Сервер сайта присылает настоящий IP вместе с PROXY_SECRET,
  *    и только с верным секретом IP принимается. Иначе любой прислал бы чужой адрес.
- * 2. За прокси хостинга req.ip это адрес прокси. X-Real-IP выставляет сам прокси,
- *    поэтому чтение включается явно через TRUST_X_REAL_IP.
+ * 2. За прокси хостинга req.ip это адрес прокси. Настоящий адрес прокси кладёт
+ *    в свой заголовок, у каждого хостинга он свой. Имя задаётся явно через
+ *    CLIENT_IP_HEADER: заголовку, который прокси не перезаписывает, верить нельзя,
+ *    его подделает любой клиент.
  * 3. Иначе req.ip.
  */
 @Injectable()
@@ -56,9 +58,10 @@ export class ClientIpThrottlerGuard extends ThrottlerGuard {
       return forwardedIp;
     }
 
-    const realIp = header(req, 'x-real-ip');
-    if (process.env['TRUST_X_REAL_IP'] === 'true' && realIp) {
-      return realIp;
+    const ipHeader = process.env['CLIENT_IP_HEADER']?.trim().toLowerCase();
+    const proxiedIp = ipHeader ? header(req, ipHeader) : undefined;
+    if (proxiedIp && isIP(proxiedIp) !== 0) {
+      return proxiedIp;
     }
     return req.ip;
   }

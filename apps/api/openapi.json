@@ -26,6 +26,28 @@
         ]
       }
     },
+    "/api/v1/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivenessDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Проверка, что процесс API отвечает, без запроса к базе",
+        "tags": [
+          "Служебное"
+        ]
+      }
+    },
     "/api/v1/profile": {
       "get": {
         "operationId": "ProfileController_get",
@@ -2001,6 +2023,20 @@
         "required": [
           "status",
           "database"
+        ]
+      },
+      "LivenessDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "status"
         ]
       },
       "ProfileDto": {

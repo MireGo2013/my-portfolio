@@ -163,6 +163,7 @@ describe('API контента', () => {
         'auth/refresh',
         'contact',
         'health',
+        'health/live',
         'profile',
         'projects',
         'skills',

@@ -118,8 +118,8 @@ describe(`POST ${URL}`, () => {
       vi.unstubAllEnvs();
     });
 
-    it('с TRUST_X_REAL_IP лимит считается для каждого клиента отдельно', async () => {
-      vi.stubEnv('TRUST_X_REAL_IP', 'true');
+    it('с CLIENT_IP_HEADER лимит считается для каждого клиента отдельно', async () => {
+      vi.stubEnv('CLIENT_IP_HEADER', 'X-Real-IP');
 
       await exhaustLimit('203.0.113.1');
 
@@ -127,9 +127,18 @@ describe(`POST ${URL}`, () => {
       await postFrom('203.0.113.2').expect(204);
     });
 
-    it('без TRUST_X_REAL_IP подделка заголовка не обходит лимит', async () => {
+    it('без CLIENT_IP_HEADER подделка заголовка не обходит лимит', async () => {
       await exhaustLimit('203.0.113.1');
 
+      await postFrom('203.0.113.2').expect(429);
+    });
+
+    it('доверяет только заголовку из CLIENT_IP_HEADER', async () => {
+      vi.stubEnv('CLIENT_IP_HEADER', 'cf-connecting-ip');
+
+      await exhaustLimit('203.0.113.1');
+
+      // X-Real-IP теперь не тот заголовок: подмена не даёт нового лимита
       await postFrom('203.0.113.2').expect(429);
     });
   });

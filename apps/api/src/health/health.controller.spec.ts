@@ -28,4 +28,12 @@ describe('HealthController', () => {
       ServiceUnavailableException,
     );
   });
+
+  it('live отвечает без запроса к базе', () => {
+    const queryRaw = vi.fn();
+    const controller = createController(queryRaw);
+
+    expect(controller.live()).toEqual({ status: 'ok' });
+    expect(queryRaw).not.toHaveBeenCalled();
+  });
 });
