@@ -81,3 +81,18 @@ export function filtersToApiQuery(filters: MessageFilters): MessagesApiQuery {
     pageSize: filters.pageSize,
   };
 }
+
+/**
+ * Клик по заголовку столбца. Повторный клик по тому же столбцу меняет
+ * направление. Новый столбец: дату удобнее начинать с новых, остальное —
+ * по алфавиту.
+ */
+export function nextSort(
+  { sort, order }: Pick<MessageFilters, 'sort' | 'order'>,
+  field: MessageFilters['sort'],
+): Pick<MessageFilters, 'sort' | 'order'> {
+  if (sort === field) {
+    return { sort, order: order === 'asc' ? 'desc' : 'asc' };
+  }
+  return { sort: field, order: field === 'createdAt' ? 'desc' : 'asc' };
+}

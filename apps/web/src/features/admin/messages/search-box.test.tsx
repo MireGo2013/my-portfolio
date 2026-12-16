@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SearchBox } from './messages-view';
+import { SearchBox } from './search-box';
 
 vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),

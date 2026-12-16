@@ -4,6 +4,7 @@ import {
   filtersToApiQuery,
   filtersToSearch,
   hasInvalidPeriod,
+  nextSort,
   parseMessageFilters,
 } from './message-filters';
 
@@ -96,4 +97,28 @@ it('hasInvalidPeriod замечает «с» позже «по»', () => {
       to: '2026-11-01',
     }),
   ).toBe(false);
+});
+
+describe('nextSort', () => {
+  it('повторный клик по столбцу меняет направление', () => {
+    expect(nextSort({ sort: 'name', order: 'asc' }, 'name')).toEqual({
+      sort: 'name',
+      order: 'desc',
+    });
+    expect(nextSort({ sort: 'name', order: 'desc' }, 'name')).toEqual({
+      sort: 'name',
+      order: 'asc',
+    });
+  });
+
+  it('дату начинает с новых, остальные столбцы — по алфавиту', () => {
+    expect(nextSort({ sort: 'name', order: 'asc' }, 'createdAt')).toEqual({
+      sort: 'createdAt',
+      order: 'desc',
+    });
+    expect(nextSort({ sort: 'createdAt', order: 'desc' }, 'email')).toEqual({
+      sort: 'email',
+      order: 'asc',
+    });
+  });
 });
