@@ -134,8 +134,8 @@ flowchart LR
 
 | Уровень                 | Инструменты                        | Тестов | Команда             |
 | ----------------------- | ---------------------------------- | -----: | ------------------- |
-| Unit и integration      | Vitest, React Testing Library, MSW |    217 | `pnpm test`         |
-| e2e API на настоящей БД | Vitest, supertest                  |     80 | `pnpm test:e2e`     |
+| Unit и integration      | Vitest, React Testing Library, MSW |    219 | `pnpm test`         |
+| e2e API на настоящей БД | Vitest, supertest                  |     82 | `pnpm test:e2e`     |
 | Браузер                 | Playwright                         |     52 | `pnpm test:browser` |
 
 GitHub Actions на каждый push в `main` и pull request запускает линт, проверку типов и форматирования, все тесты, браузерные тесты на продакшен-сборке и подъём всего проекта в Docker Compose.
