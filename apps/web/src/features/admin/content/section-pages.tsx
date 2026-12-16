@@ -3,7 +3,9 @@
 import { useParams } from 'next/navigation';
 import { ContentEditor } from './content-editor';
 import { ContentList } from './content-list';
-import { WorkForm, ProjectForm, SkillCategoryForm } from './section-forms';
+import { ProjectForm } from './project-form';
+import { SkillCategoryForm } from './skill-category-form';
+import { WorkForm } from './work-form';
 
 // Страницы разделов контента. id записи берём из адреса: данные админки
 // грузятся в браузере, как и в сообщениях
