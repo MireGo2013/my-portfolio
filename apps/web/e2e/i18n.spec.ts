@@ -31,13 +31,17 @@ test('переключатель сохраняет страницу и запо
   page,
 }) => {
   await page.goto('/ru/projects');
-  await expect(page.getByText('ПАО «Банк ВТБ»')).toBeVisible();
+  await expect(
+    page.getByText('ВТБ — Кабинет агентов и партнёров'),
+  ).toBeVisible();
 
   await page.getByRole('link', { name: 'en', exact: true }).click();
 
   await expect(page).toHaveURL(/\/en\/projects$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByText('VTB Bank')).toBeVisible();
+  await expect(
+    page.getByText('VTB — Agents and Partners Portal'),
+  ).toBeVisible();
 
   await page.goto('/');
   await expect(page).toHaveURL(/\/en$/);
@@ -45,8 +49,8 @@ test('переключатель сохраняет страницу и запо
 
 test.describe('резюме', () => {
   for (const [locale, name, file] of [
-    ['ru', 'Посмотреть резюме', 'CV_Sobol_Software_Engineer_RU.pdf'],
-    ['en', 'View resume', 'CV_Sobol_Software_Engineer_EN.pdf'],
+    ['ru', 'Посмотреть резюме', 'CV_Sobol_Fullstack_Developer_RU.pdf'],
+    ['en', 'View resume', 'CV_Sobol_Fullstack_Developer_EN.pdf'],
   ] as const) {
     test(`на языке ${locale} ведёт на свой PDF`, async ({ page, request }) => {
       await page.goto(`/${locale}`);
@@ -72,7 +76,7 @@ test('переключатель сохраняет параметры адре�
 test('заголовок вкладки содержит имя', async ({ page }) => {
   await page.goto('/en/skills');
 
-  await expect(page).toHaveTitle('Skills | Vladislav Sobol');
+  await expect(page).toHaveTitle('Skills | Vlad Sobol');
 });
 
 for (const path of ['/favicon.ico', '/robots.txt', '/ru/foo.bar']) {

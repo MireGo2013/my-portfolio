@@ -83,7 +83,7 @@ test.describe('лента навыков', () => {
 test('в шапке логотип с инициалами ведёт на главную', async ({ page }) => {
   await page.goto('/ru/skills');
 
-  const logo = page.getByRole('link', { name: 'Владислав Соболь' });
+  const logo = page.getByRole('link', { name: 'Влад Соболь' });
   await expect(logo).toHaveText('ВС');
   await logo.click();
 
@@ -177,7 +177,9 @@ test.describe('анимации', () => {
 
 test('разделы содержат нужный контент', async ({ page }) => {
   await page.goto('/ru/projects');
-  await expect(page.getByText('ПАО «Банк ВТБ»')).toBeVisible();
+  await expect(
+    page.getByText('ВТБ — Кабинет агентов и партнёров'),
+  ).toBeVisible();
   await expect(
     page
       .getByRole('heading', { name: 'Задачи и зона ответственности' })

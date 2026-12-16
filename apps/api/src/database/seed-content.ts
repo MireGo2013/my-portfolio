@@ -61,7 +61,7 @@ export async function seedContent(
             slug: item.slug,
             role: item.role,
             startDate: new Date(item.startDate),
-            endDate: new Date(item.endDate),
+            endDate: item.endDate ? new Date(item.endDate) : null,
             stack: item.stack,
             position,
             translations: { create: toRows(item.translations) },

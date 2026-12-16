@@ -111,7 +111,7 @@ function SlugField() {
     <TextField
       name="slug"
       label="Адрес (slug)"
-      hint="Латиница, цифры и дефисы: scooter-admin-crm"
+      hint="Латиница, цифры и дефисы: gazprombank-leasing"
     />
   );
 }

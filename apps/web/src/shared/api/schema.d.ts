@@ -534,9 +534,9 @@ export interface components {
             database: "up";
         };
         ProfileDto: {
-            /** @example Владислав Соболь */
+            /** @example Влад Соболь */
             fullName: string;
-            /** @example Fullstack Engineer */
+            /** @example Fullstack Developer */
             title: string;
             /** @example React / TypeScript / Node.js / NestJS */
             specialization: string;
@@ -564,26 +564,26 @@ export interface components {
             cvUrl: string | null;
         };
         WorkDto: {
-            /** @example scooter-admin-crm */
+            /** @example gazprombank-leasing */
             slug: string;
             /**
              * @description null, если проект указан без компании
-             * @example Sparkit / BE Happy
+             * @example СофтИнформ (аутстаф)
              */
             company: string | null;
-            /** @example Scooter Admin CRM */
+            /** @example Газпромбанк Лизинг — проверка клиентов и согласование сделок */
             project: string;
-            /** @example Lead Frontend Engineer */
+            /** @example Fullstack Developer */
             role: string;
             summary: string;
             /**
              * @description Месяц начала, YYYY-MM
-             * @example 2025-08
+             * @example 2024-02
              */
             startDate: string;
             /**
              * @description Месяц окончания, YYYY-MM. null, если работа продолжается
-             * @example 2025-11
+             * @example 2025-05
              */
             endDate: string | null;
             responsibilities: string[];
@@ -766,17 +766,17 @@ export interface components {
             en: components["schemas"]["WorkTextDto"];
         };
         AdminWorkDto: {
-            /** @example scooter-admin-crm */
+            /** @example gazprombank-leasing */
             slug: string;
             role: string;
             /**
              * @description YYYY-MM
-             * @example 2025-08
+             * @example 2024-02
              */
             startDate: string;
             /**
              * @description YYYY-MM, null — работа продолжается
-             * @example 2025-11
+             * @example 2025-05
              */
             endDate: string | null;
             stack: string[];
@@ -785,17 +785,17 @@ export interface components {
             id: string;
         };
         AdminWorkInputDto: {
-            /** @example scooter-admin-crm */
+            /** @example gazprombank-leasing */
             slug: string;
             role: string;
             /**
              * @description YYYY-MM
-             * @example 2025-08
+             * @example 2024-02
              */
             startDate: string;
             /**
              * @description YYYY-MM, null — работа продолжается
-             * @example 2025-11
+             * @example 2025-05
              */
             endDate: string | null;
             stack: string[];

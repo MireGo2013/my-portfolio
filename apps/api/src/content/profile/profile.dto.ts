@@ -1,10 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
 
 export class ProfileDto {
-  @ApiProperty({ example: 'Владислав Соболь' })
+  @ApiProperty({ example: 'Влад Соболь' })
   fullName!: string;
 
-  @ApiProperty({ example: 'Fullstack Engineer' })
+  @ApiProperty({ example: 'Fullstack Developer' })
   title!: string;
 
   @ApiProperty({ example: 'React / TypeScript / Node.js / NestJS' })

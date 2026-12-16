@@ -180,6 +180,8 @@ async function main() {
     await page.goto(`${BASE_URL}/admin/login`);
     await page.getByLabel('Почта').fill(ADMIN_EMAIL);
     await page.getByLabel('Пароль').fill(ADMIN_PASSWORD);
+    // Пароль в поле type="password" виден только точками
+    await shot(page, 'admin-login');
     await page.getByRole('button', { name: 'Войти' }).click();
     await page.waitForURL(/\/admin\/messages/);
 
@@ -197,6 +199,12 @@ async function main() {
       .click();
     await page.waitForURL(/\/admin\/projects\/[^/]+$/);
     await shot(page, 'admin-project');
+
+    await page.goto(`${BASE_URL}/admin/profile`);
+    await shot(page, 'admin-profile');
+
+    await page.goto(`${BASE_URL}/admin/skills`);
+    await shot(page, 'admin-skills');
 
     // Шаг подключения второго фактора с QR-кодом. Секрет принадлежит
     // временному администратору и удаляется вместе с ним

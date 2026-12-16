@@ -1967,7 +1967,7 @@
   },
   "info": {
     "title": "Portfolio API",
-    "description": "REST API сайта-портфолио Владислава Соболя",
+    "description": "REST API сайта-портфолио Влада Соболя",
     "version": "1.0",
     "contact": {}
   },
@@ -2008,11 +2008,11 @@
         "properties": {
           "fullName": {
             "type": "string",
-            "example": "Владислав Соболь"
+            "example": "Влад Соболь"
           },
           "title": {
             "type": "string",
-            "example": "Fullstack Engineer"
+            "example": "Fullstack Developer"
           },
           "specialization": {
             "type": "string",
@@ -2076,34 +2076,34 @@
         "properties": {
           "slug": {
             "type": "string",
-            "example": "scooter-admin-crm"
+            "example": "gazprombank-leasing"
           },
           "company": {
             "type": "string",
             "nullable": true,
             "description": "null, если проект указан без компании",
-            "example": "Sparkit / BE Happy"
+            "example": "СофтИнформ (аутстаф)"
           },
           "project": {
             "type": "string",
-            "example": "Scooter Admin CRM"
+            "example": "Газпромбанк Лизинг — проверка клиентов и согласование сделок"
           },
           "role": {
             "type": "string",
-            "example": "Lead Frontend Engineer"
+            "example": "Fullstack Developer"
           },
           "summary": {
             "type": "string"
           },
           "startDate": {
             "type": "string",
-            "example": "2025-08",
+            "example": "2024-02",
             "description": "Месяц начала, YYYY-MM"
           },
           "endDate": {
             "type": "string",
             "nullable": true,
-            "example": "2025-11",
+            "example": "2025-05",
             "description": "Месяц окончания, YYYY-MM. null, если работа продолжается"
           },
           "responsibilities": {
@@ -2678,20 +2678,20 @@
         "properties": {
           "slug": {
             "type": "string",
-            "example": "scooter-admin-crm"
+            "example": "gazprombank-leasing"
           },
           "role": {
             "type": "string"
           },
           "startDate": {
             "type": "string",
-            "example": "2025-08",
+            "example": "2024-02",
             "description": "YYYY-MM"
           },
           "endDate": {
             "type": "string",
             "nullable": true,
-            "example": "2025-11",
+            "example": "2025-05",
             "description": "YYYY-MM, null — работа продолжается"
           },
           "stack": {
@@ -2723,20 +2723,20 @@
         "properties": {
           "slug": {
             "type": "string",
-            "example": "scooter-admin-crm"
+            "example": "gazprombank-leasing"
           },
           "role": {
             "type": "string"
           },
           "startDate": {
             "type": "string",
-            "example": "2025-08",
+            "example": "2024-02",
             "description": "YYYY-MM"
           },
           "endDate": {
             "type": "string",
             "nullable": true,
-            "example": "2025-11",
+            "example": "2025-05",
             "description": "YYYY-MM, null — работа продолжается"
           },
           "stack": {

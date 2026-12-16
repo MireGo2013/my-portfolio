@@ -12,7 +12,7 @@ import cookieParser from 'cookie-parser';
 export function createOpenApiDocument(app: INestApplication): OpenAPIObject {
   const config = new DocumentBuilder()
     .setTitle('Portfolio API')
-    .setDescription('REST API сайта-портфолио Владислава Соболя')
+    .setDescription('REST API сайта-портфолио Влада Соболя')
     .setVersion('1.0')
     .addCookieAuth(ADMIN_COOKIES.access)
     .build();

@@ -47,14 +47,14 @@ export class WorkTranslationsDto {
 }
 
 export class AdminWorkInputDto {
-  @ApiProperty({ example: 'scooter-admin-crm' }) slug!: string;
+  @ApiProperty({ example: 'gazprombank-leasing' }) slug!: string;
   @ApiProperty() role!: string;
-  @ApiProperty({ example: '2025-08', description: 'YYYY-MM' })
+  @ApiProperty({ example: '2024-02', description: 'YYYY-MM' })
   startDate!: string;
   @ApiProperty({
     type: String,
     nullable: true,
-    example: '2025-11',
+    example: '2025-05',
     description: 'YYYY-MM, null — работа продолжается',
   })
   endDate!: string | null;

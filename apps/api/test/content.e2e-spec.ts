@@ -7,7 +7,10 @@ import type { App } from 'supertest/types.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/app.setup.js';
-import { projects as seedProjects } from '../src/database/seed-data.js';
+import {
+  projects as seedProjects,
+  skillCategories as seedSkillCategories,
+} from '../src/database/seed-data.js';
 
 // Нужна запущенная база с применёнными миграциями и seed: pnpm db:seed
 describe('API контента', () => {
@@ -32,8 +35,8 @@ describe('API контента', () => {
     const { body } = await get(`${API_PREFIX}/profile`).expect(200);
 
     expect(body).toMatchObject({
-      fullName: 'Владислав Соболь',
-      email: 'sobol.work.v92@gmail.com',
+      fullName: 'Влад Соболь',
+      email: 'sobol.itjob.v92@mail.ru',
       linkedinUrl: 'https://www.linkedin.com/in/vlad-sobol-59458b214/',
     });
     expect(body).not.toHaveProperty('id');
@@ -44,8 +47,8 @@ describe('API контента', () => {
 
     expect(body[0]).toMatchObject({
       slug: 'vtb',
-      startDate: '2021-12',
-      endDate: '2026-07',
+      startDate: '2025-06',
+      endDate: null,
     });
     expect(body[0].responsibilities.length).toBeGreaterThan(0);
     expect(body[0].achievements.length).toBeGreaterThan(0);
@@ -53,7 +56,8 @@ describe('API контента', () => {
     expect(body[0]).not.toHaveProperty('position');
     expect(body.map((item: { slug: string }) => item.slug)).toEqual([
       'vtb',
-      'scooter-admin-crm',
+      'gazprombank-leasing',
+      'megamarket',
       'law-portal',
     ]);
   });
@@ -75,9 +79,9 @@ describe('API контента', () => {
     const { body } = await get(`${API_PREFIX}/skills`).expect(200);
 
     expect(body[0]).toEqual({
-      slug: 'languages',
-      name: 'Языки',
-      skills: ['TypeScript', 'JavaScript (ES6+ / ES2023)'],
+      slug: 'frontend',
+      name: 'Frontend',
+      skills: seedSkillCategories[0]?.skills,
     });
   });
 
@@ -87,9 +91,9 @@ describe('API контента', () => {
       const russian = await get(`${API_PREFIX}/profile?locale=ru`).expect(200);
       const english = await get(`${API_PREFIX}/profile?locale=en`).expect(200);
 
-      expect(byDefault.body.fullName).toBe('Владислав Соболь');
-      expect(russian.body.fullName).toBe('Владислав Соболь');
-      expect(english.body.fullName).toBe('Vladislav Sobol');
+      expect(byDefault.body.fullName).toBe('Влад Соболь');
+      expect(russian.body.fullName).toBe('Влад Соболь');
+      expect(english.body.fullName).toBe('Vlad Sobol');
       expect(english.body).not.toHaveProperty('translations');
       expect(russian.body.shortName).toBe('Влад');
       expect(english.body.shortName).toBe('Vlad');
@@ -106,9 +110,9 @@ describe('API контента', () => {
         slug: ru[0].slug,
         startDate: ru[0].startDate,
         stack: ru[0].stack,
-        company: 'VTB Bank',
+        company: 'SoftInform (outstaffing)',
       });
-      expect(ru[0].company).toBe('ПАО «Банк ВТБ»');
+      expect(ru[0].company).toBe('СофтИнформ (аутстаф)');
     });
 
     it('у всего контента есть английский перевод', async () => {
@@ -118,7 +122,7 @@ describe('API контента', () => {
       const skills = await get(`${API_PREFIX}/skills?locale=en`).expect(200);
 
       expect(projects.body).toHaveLength(seedProjects.length);
-      expect(skills.body[0].name).toBe('Languages');
+      expect(skills.body[1].name).toBe('Architecture and UI');
     });
 
     it('неизвестный язык отклоняется с кодом 400', async () => {
