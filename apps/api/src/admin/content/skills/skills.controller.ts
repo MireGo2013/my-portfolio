@@ -13,31 +13,31 @@ import {
   type ReorderInput,
   type SkillCategoryData,
 } from '@portfolio/shared';
-import { AdminOnly } from '../../auth/auth.decorators.js';
+import { AdminOnly } from '../../../auth/auth.decorators.js';
 import {
   AdminSkillCategoryDto,
   AdminSkillCategoryInputDto,
-} from './admin-content.dto.js';
-import { AdminContentService } from './admin-content.service.js';
+} from '../admin-content.dto.js';
+import { AdminSkillsService } from './admin-skills.service.js';
 import {
   ApiRecord,
   ApiReorder,
   ApiSaveResponses,
   body,
   id,
-} from './admin-content.decorators.js';
+} from '../admin-content.decorators.js';
 
 @ApiTags('Админка: контент')
 @Controller('admin/content/skills')
 @AdminOnly()
 export class AdminSkillsController {
-  constructor(private readonly content: AdminContentService) {}
+  constructor(private readonly skills: AdminSkillsService) {}
 
   @Get()
   @ApiOperation({ summary: 'Группы навыков в порядке показа' })
   @ApiOkResponse({ type: [AdminSkillCategoryDto] })
   list(): Promise<AdminSkillCategoryDto[]> {
-    return this.content.listSkills();
+    return this.skills.list();
   }
 
   @Post()
@@ -45,19 +45,19 @@ export class AdminSkillsController {
   @ApiCreatedResponse({ type: AdminSkillCategoryDto })
   @ApiSaveResponses(AdminSkillCategoryInputDto)
   create(@body(skillCategoryInputSchema) input: SkillCategoryData) {
-    return this.content.createSkillCategory(input);
+    return this.skills.create(input);
   }
 
   @Put('order')
   @ApiReorder(AdminSkillCategoryDto)
   reorder(@body(reorderSchema) input: ReorderInput) {
-    return this.content.reorderSkills(input.ids);
+    return this.skills.reorder(input.ids);
   }
 
   @Get(':id')
   @ApiRecord(AdminSkillCategoryDto)
   get(@id() recordId: string): Promise<AdminSkillCategoryDto> {
-    return this.content.getSkillCategory(recordId);
+    return this.skills.get(recordId);
   }
 
   @Put(':id')
@@ -68,7 +68,7 @@ export class AdminSkillsController {
     @id() recordId: string,
     @body(skillCategoryInputSchema) input: SkillCategoryData,
   ) {
-    return this.content.updateSkillCategory(recordId, input);
+    return this.skills.update(recordId, input);
   }
 
   @Delete(':id')
@@ -76,6 +76,6 @@ export class AdminSkillsController {
   @ApiNoContentResponse({ description: 'Удалено' })
   @ApiNotFoundResponse({ description: 'Запись не найдена' })
   remove(@id() recordId: string): Promise<void> {
-    return this.content.deleteSkillCategory(recordId);
+    return this.skills.remove(recordId);
   }
 }

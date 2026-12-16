@@ -15,12 +15,12 @@ import {
   type Locale,
 } from '@portfolio/shared';
 import { z } from 'zod';
-import { AdminOnly } from '../../auth/auth.decorators.js';
-import { ZodValidationPipe } from '../../common/zod-validation.pipe.js';
-import { ValidationErrorDto } from '../../contact/contact.dto.js';
-import { AdminCvDto, SetCvDto } from './admin-content.dto.js';
-import { AdminContentService } from './admin-content.service.js';
-import { body } from './admin-content.decorators.js';
+import { AdminOnly } from '../../../auth/auth.decorators.js';
+import { ZodValidationPipe } from '../../../common/zod-validation.pipe.js';
+import { ValidationErrorDto } from '../../../contact/contact.dto.js';
+import { AdminCvDto, SetCvDto } from '../admin-content.dto.js';
+import { AdminCvService } from './admin-cv.service.js';
+import { body } from '../admin-content.decorators.js';
 
 const localeParam = () =>
   Param('locale', new ZodValidationPipe(z.enum(LOCALES), 'locale'));
@@ -39,13 +39,13 @@ class AdminCvResultDto extends AdminCvDto {
 @Controller('admin/content/cv')
 @AdminOnly()
 export class AdminCvController {
-  constructor(private readonly content: AdminContentService) {}
+  constructor(private readonly cv: AdminCvService) {}
 
   @Get()
   @ApiOperation({ summary: 'Адреса загруженных резюме на каждом языке' })
   @ApiOkResponse({ type: AdminCvDto })
   get(): Promise<AdminCvDto> {
-    return this.content.getCv();
+    return this.cv.get();
   }
 
   @Put(':locale')
@@ -55,7 +55,7 @@ export class AdminCvController {
   @ApiOkResponse({ type: AdminCvResultDto })
   @ApiBadRequestResponse({ type: ValidationErrorDto })
   set(@localeParam() locale: Locale, @body(cvUrlSchema) input: CvUrlInput) {
-    return this.content.setCv(locale, input.url);
+    return this.cv.set(locale, input.url);
   }
 
   @Delete(':locale')
@@ -63,6 +63,6 @@ export class AdminCvController {
   @ApiParam({ name: 'locale', enum: LOCALES })
   @ApiOkResponse({ type: AdminCvResultDto })
   remove(@localeParam() locale: Locale) {
-    return this.content.setCv(locale, null);
+    return this.cv.set(locale, null);
   }
 }

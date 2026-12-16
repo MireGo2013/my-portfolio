@@ -223,6 +223,36 @@ describe(ADMIN, () => {
     });
   });
 
+  // Порядок у трёх разделов общий (ContentOrderService), проверяем остальные два
+  describe.each([
+    ['/projects', '/projects'],
+    ['/skills', '/skills'],
+  ])('порядок %s', (adminPath, publicPath) => {
+    it('переставляет записи, отклоняет неполный список и возвращает как было', async () => {
+      const { body: list } = await admin('get', adminPath).expect(200);
+      const ids: string[] = list.map((item: { id: string }) => item.id);
+      const slugs: string[] = list.map((item: { slug: string }) => item.slug);
+      const moved = [...ids.slice(-1), ...ids.slice(0, -1)];
+
+      try {
+        const { body: reordered } = await admin('put', `${adminPath}/order`)
+          .send({ ids: moved })
+          .expect(200);
+        expect(reordered.map((item: { id: string }) => item.id)).toEqual(moved);
+        expect((await publicList(publicPath))[0]?.slug).toBe(slugs.at(-1));
+
+        await admin('put', `${adminPath}/order`)
+          .send({ ids: moved.slice(1) })
+          .expect(400);
+      } finally {
+        await admin('put', `${adminPath}/order`).send({ ids }).expect(200);
+      }
+      expect((await publicList(publicPath)).map((item) => item.slug)).toEqual(
+        slugs,
+      );
+    });
+  });
+
   describe('резюме', () => {
     const BLOB = 'https://abc123.public.blob.vercel-storage.com/cv';
 

@@ -13,28 +13,28 @@ import {
   type ProjectData,
   type ReorderInput,
 } from '@portfolio/shared';
-import { AdminOnly } from '../../auth/auth.decorators.js';
-import { AdminProjectDto, AdminProjectInputDto } from './admin-content.dto.js';
-import { AdminContentService } from './admin-content.service.js';
+import { AdminOnly } from '../../../auth/auth.decorators.js';
+import { AdminProjectDto, AdminProjectInputDto } from '../admin-content.dto.js';
+import { AdminProjectsService } from './admin-projects.service.js';
 import {
   ApiRecord,
   ApiReorder,
   ApiSaveResponses,
   body,
   id,
-} from './admin-content.decorators.js';
+} from '../admin-content.decorators.js';
 
 @ApiTags('Админка: контент')
 @Controller('admin/content/projects')
 @AdminOnly()
 export class AdminProjectsController {
-  constructor(private readonly content: AdminContentService) {}
+  constructor(private readonly projects: AdminProjectsService) {}
 
   @Get()
   @ApiOperation({ summary: 'Открытые проекты и фриланс в порядке показа' })
   @ApiOkResponse({ type: [AdminProjectDto] })
   list(): Promise<AdminProjectDto[]> {
-    return this.content.listProjects();
+    return this.projects.list();
   }
 
   @Post()
@@ -42,19 +42,19 @@ export class AdminProjectsController {
   @ApiCreatedResponse({ type: AdminProjectDto })
   @ApiSaveResponses(AdminProjectInputDto)
   create(@body(projectInputSchema) input: ProjectData) {
-    return this.content.createProject(input);
+    return this.projects.create(input);
   }
 
   @Put('order')
   @ApiReorder(AdminProjectDto)
   reorder(@body(reorderSchema) input: ReorderInput) {
-    return this.content.reorderProjects(input.ids);
+    return this.projects.reorder(input.ids);
   }
 
   @Get(':id')
   @ApiRecord(AdminProjectDto)
   get(@id() recordId: string): Promise<AdminProjectDto> {
-    return this.content.getProject(recordId);
+    return this.projects.get(recordId);
   }
 
   @Put(':id')
@@ -62,7 +62,7 @@ export class AdminProjectsController {
   @ApiRecord(AdminProjectDto)
   @ApiSaveResponses(AdminProjectInputDto)
   update(@id() recordId: string, @body(projectInputSchema) input: ProjectData) {
-    return this.content.updateProject(recordId, input);
+    return this.projects.update(recordId, input);
   }
 
   @Delete(':id')
@@ -70,6 +70,6 @@ export class AdminProjectsController {
   @ApiNoContentResponse({ description: 'Удалено' })
   @ApiNotFoundResponse({ description: 'Запись не найдена' })
   remove(@id() recordId: string): Promise<void> {
-    return this.content.deleteProject(recordId);
+    return this.projects.remove(recordId);
   }
 }

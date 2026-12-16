@@ -1,6 +1,9 @@
 import { BadRequestException } from '@nestjs/common';
 import { LOCALES, type Locale } from '@portfolio/shared';
 
+/** Строки переводов, как их отдаёт Prisma: по одной на язык. */
+export type Translated<T> = (T & { locale: Locale })[];
+
 /** Строки переводов из базы → объект { ru, en }. */
 export function byLocale<T extends { locale: Locale }>(
   rows: T[],
